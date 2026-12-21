@@ -5,80 +5,93 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rogerson Moreira, pricing and data science</title>
 <meta name="description" content="Data science projects on pricing, finance and customer decisions by Rogerson Moreira, pricing analyst in Curitiba, Brazil.">
+<meta name="theme-color" content="#0e4a33">
 <style>
 @font-face{font-family:"Schibsted Grotesk";src:url(assets/schibsted-grotesk.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{--ink:#16261c;--soft:#4d5f54;--green:#1f6b45;--band:#e7f1ea;--rule:#b9c8bd;--red:#b3261e}
+:root{--ink:#0a2419;--forest:#0e4a33;--deep:#0a3324;--yellow:#f6c945;--mint:#cbe6d5;--sky:#bfdcf0;--paper:#e6f2ea;--red:#b3261e}
 *{box-sizing:border-box}
-html{color-scheme:light}
-body{margin:0;background:#fff;color:var(--ink);font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif}
-.w{max-width:70rem;margin:0 auto;padding-inline:clamp(1.25rem,4vw,3rem)}
-a{color:var(--green);text-underline-offset:.2em}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-header{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;padding-block:1.5rem}
-header strong{margin-right:auto;font-size:1.125rem}
-h1,h2,h3{line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
-h1{font-size:clamp(2.25rem,6vw,4.25rem);font-weight:700;max-width:17ch}
-h2{font-size:clamp(1.6rem,3vw,2.1rem)}
-h3{font-size:clamp(1.35rem,2.4vw,1.75rem)}
-p{margin:0;max-width:62ch}
-.intro{padding-block:clamp(2.5rem,7vw,5rem) clamp(2rem,5vw,3.5rem)}
-.intro p{margin-top:1.25rem;font-size:1.2rem;color:var(--soft);max-width:54ch}
-/* green-bar ledger paper */
-.demo{background:repeating-linear-gradient(#fff 0 2.5rem,var(--band) 2.5rem 5rem);border-block:1px solid var(--rule);padding-block:clamp(2rem,5vw,3.5rem)}
-.panel{background:#fff;border:1px solid var(--rule);padding:clamp(1.25rem,3.5vw,2.5rem);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem clamp(1.5rem,4vw,3.5rem)}
-.panel>div>p{margin-top:.75rem;color:var(--soft)}
-label{display:block;margin-top:1.5rem;font-weight:600}
-input[type=range]{width:100%;height:2rem;margin:.25rem 0 0;accent-color:var(--green);cursor:pointer}
+html{color-scheme:light;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 "Schibsted Grotesk",system-ui,sans-serif}
+.w{max-width:76rem;margin:0 auto;padding-inline:clamp(1.25rem,4vw,3rem)}
+a{color:inherit;text-underline-offset:.22em}
+a:hover{text-decoration-thickness:3px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0;max-width:60ch}
+.top{background:var(--forest);color:#fff;padding-bottom:clamp(9rem,17vw,13rem)}
+header{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;padding-block:1.75rem}
+header strong{margin-right:auto;font-size:1.2rem}
+h1{font-size:clamp(2.6rem,8.2vw,6.5rem);font-weight:800;max-width:13ch;margin-top:clamp(2rem,6vw,4.5rem);color:var(--yellow)}
+.lead{margin-top:1.75rem;font-size:clamp(1.15rem,2vw,1.4rem);max-width:46ch;color:#dcefe3}
+.go{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.go a{padding:.8rem 1.4rem;font-weight:700;text-decoration:none;border:2px solid var(--yellow);border-radius:.4rem}
+.go a:first-child{background:var(--yellow);color:var(--ink)}
+.go a:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.go :focus-visible{outline-color:#fff}
+.sim{margin-top:clamp(-10rem,-13vw,-6rem)}
+.panel{background:repeating-linear-gradient(#f7fcf9 0 2.5rem,#dcefe3 2.5rem 5rem);border-radius:1rem;box-shadow:0 1.5rem 3rem -1rem #0a332466;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.ask{background:var(--yellow);padding:clamp(1.5rem,3.5vw,2.75rem)}
+.ask h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800}
+.ask p{margin-top:1rem}
+label{display:block;margin-top:1.75rem;font-weight:700}
+input[type=range]{width:100%;height:2rem;margin:.25rem 0 0;accent-color:var(--forest);cursor:pointer}
+.ans{padding:clamp(1.5rem,3.5vw,2.75rem)}
+.ans svg text{fill:var(--ink)}
 table.r{width:100%;border-collapse:collapse;margin-top:1.25rem}
-.r td{padding:.4rem 0;border-bottom:1px solid var(--rule)}
-.r td:last-child{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
-.r tr:last-child td{border-bottom:3px double var(--ink);font-weight:700;font-size:1.2rem}
+.r td{padding:.45rem 0;border-bottom:1px solid #8fb5a0}
+.r td:last-child{font-variant-numeric:tabular-nums;text-align:right;font-weight:700}
+.r tr:last-child td{border-bottom:3px double var(--ink);font-weight:800;font-size:1.3rem}
 svg{width:100%;height:auto;display:block;overflow:visible}
-svg text{font:400 14px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--soft)}
-#say{margin-top:1rem;color:var(--ink);font-weight:600;min-height:3.2em}
-.work{padding-block:clamp(3rem,7vw,5.5rem) 1rem}
-article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem clamp(1.5rem,4vw,3.5rem);padding-block:2.5rem;border-top:1px solid var(--rule);align-items:start}
-.work h2+article{margin-top:2rem}
-article p{margin-top:.9rem}
-article .n{color:var(--soft);font-size:.975rem}
-article img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
-.about{background:var(--ink);color:#fff;padding-block:clamp(3rem,7vw,5rem)}
-.about .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem clamp(1.5rem,4vw,3.5rem)}
-.about p+p{margin-top:1rem}.about a{color:#a9dcbd}.about :focus-visible{outline-color:#a9dcbd}
-@media(max-width:48rem){header strong{width:100%}.panel,article,.about .w{grid-template-columns:minmax(0,1fr)}}
+svg text{font-family:"Schibsted Grotesk",system-ui,sans-serif}
+#say{margin-top:1rem;font-weight:700;min-height:1.6em}
+#projects{padding-block:clamp(4rem,9vw,7rem)}
+#projects>h2{font-size:clamp(2.2rem,5vw,3.75rem);font-weight:800}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.25rem;margin-top:2.25rem}
+article{border-radius:1rem;padding:clamp(1.5rem,3vw,2.5rem);display:flex;flex-direction:column;grid-column:span 5}
+article.big{grid-column:span 7}
+article h3{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800}
+article svg{margin-block:1.75rem;max-width:40rem}
+article .a{margin-top:auto}
+article p+p{margin-top:.75rem}
+.q{font-size:1.15rem;margin-top:.6rem}
+.n{font-size:.975rem}
+article .l{margin-top:1.25rem;font-weight:700}
+.c1{background:var(--deep);color:#fff}.c2{background:var(--yellow)}.c3{background:var(--sky)}.c4{background:var(--mint)}
+.about{background:var(--forest);color:#fff;padding-block:clamp(3.5rem,8vw,6rem)}
+.about .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem clamp(1.5rem,4vw,3.5rem)}
+.about h2{font-size:clamp(2.2rem,5vw,3.75rem);font-weight:800;color:var(--yellow)}
+.about p{font-size:1.15rem}.about p+p{margin-top:1rem}
+@media(max-width:56rem){.panel,.about .w{grid-template-columns:minmax(0,1fr)}article,article.big{grid-column:1/-1}}
+@media(max-width:30rem){header strong{width:100%}}
 </style>
 </head>
 <body>
-<header class="w"><strong>Rogerson Moreira</strong><a href="#projects">Projects</a><a href="https://github.com/yuhmoreira">GitHub</a><a href="https://www.linkedin.com/in/rogerson-yuri-m-a722b867/">LinkedIn</a></header>
+<div class="top"><div class="w">
+<header><strong>Rogerson Moreira</strong><a href="#projects">Projects</a><a href="https://github.com/yuhmoreira">GitHub</a><a href="https://www.linkedin.com/in/rogerson-yuri-m-a722b867/">LinkedIn</a></header>
+<h1>Data science for pricing and finance</h1>
+<p class="lead">I'm a pricing analyst in Curitiba, Brazil. I build models around a cost, a price or an account code, and check what each decision is worth.</p>
+<p class="go"><a href="#projects">See projects</a><a href="https://www.linkedin.com/in/rogerson-yuri-m-a722b867/">Message me on LinkedIn</a></p>
+</div></div>
 <main>
-<section class="w intro">
-<h1>Data science for pricing and finance decisions</h1>
-<p>I'm a pricing analyst in Curitiba, Brazil. I build models around a cost, a price or an account code, and check what each decision is worth.</p>
-</section>
-<section class="demo" aria-labelledby="d"><div class="w"><div class="panel">
-<div>
-<h2 id="d">When would you step in?</h2>
+<section class="sim w" aria-labelledby="d"><div class="panel">
+<div class="ask"><h2 id="d">When would you step in?</h2>
 <p>A model scores how likely each of 800 gym members is to leave. Choose the risk level that triggers a retention offer and see what your mistakes cost.</p>
 <label for="t">Make an offer at <span id="tv"></span> risk or more</label>
 <input id="t" type="range" min="1" max="9" value="5">
 <label for="k">Losing a member costs <span id="kv"></span> offer<span id="ks"></span></label>
-<input id="k" type="range" min="1" max="10" value="3">
-</div>
-<div>
-<svg id="c" viewBox="0 0 560 270" role="img" aria-label="Total cost of errors at each risk level"></svg>
+<input id="k" type="range" min="1" max="10" value="3"></div>
+<div class="ans"><svg id="c" viewBox="0 0 560 270" role="img" aria-label="Total cost of errors at each risk level"></svg>
 <table class="r"><tbody><tr><td>Members lost without an offer</td><td id="fn"></td></tr><tr><td>Offers to members who would have stayed</td><td id="fp"></td></tr><tr><td>Total cost, in offers</td><td id="tot"></td></tr></tbody></table>
-<p id="say" aria-live="polite"></p>
-</div>
-</div></div></section>
-<section class="w work" id="projects">
-<h2>Projects</h2>
-<article><div><h3>Gym churn</h3><p>Finds members likely to leave and the cheapest moment to act. With a lost member costing three offers, acting at 20% risk costs 112, against 128 at the usual 50%.</p><p class="n">Logistic regression, AUC 0.97 on 800 test members. Public data about a fictional gym.</p></div><div><p style="margin-top:0">The simulator above uses this project's actual test results. The notebook shows how the variables were chosen, how the model was checked and how the cost was calculated.</p><p><a href="https://github.com/yuhmoreira/Gym-Churn-Prediction-Cost-Sensitivity-Analysis">Open the gym churn project</a></p></div></article>
-<article><div><h3>Invoice account classification</h3><p>Suggests the accounting account for each supplier invoice item from its description, supplier, value and tax credit. The final version got 50 of 51 test items right.</p><p class="n">Logistic regression with SHAP explanations. Simulated invoices; macro F1 is 0.83 in cross-validation, a more cautious figure than the test result.</p><p><a href="https://github.com/yuhmoreira/Invoices-Account-Classification">Open the invoice project</a></p></div><img src="assets/errors_by_model.png" width="1600" height="736" loading="lazy" alt="Bar chart: errors fall from 4 to 3 to 1 of 51 test items as features are added"></article>
-<article><div><h3>What goes with an expensive house</h3><p>Maps how price, area and air conditioning go together in 545 houses. Air conditioning is linked to price more strongly than area is, and the priciest houses are large, but not the largest.</p><p class="n">Chi-square tests, Cramér's V and multiple correspondence analysis. This 2D map holds 43.9% of the inertia.</p><p><a href="https://github.com/yuhmoreira/housing-correspondence-analysis">Open the housing project</a></p></div><img src="assets/housing_map.png" width="1390" height="790" loading="lazy" alt="Map of categories: low price, small area and no air conditioning sit together; very high price sits near large area"></article>
-<article><div><h3>Daily sales forecast</h3><p>Forecasts daily sales by product and country from 541,909 invoice lines. My first version looked excellent because some features contained the answer. Without them, the best model only matches a moving average.</p><p class="n">PySpark. Correction in progress, with the leak documented in the project page.</p><p><a href="https://github.com/yuhmoreira/sales-forecast-pyspark">Open the forecast project</a></p></div><img src="assets/mae_leakage_free.png" width="1600" height="832" loading="lazy" alt="Bar chart of mean absolute error: moving average 18.18, linear regression 18.18, boosted trees 27.66, random forests 45.85 and 55.49"></article>
-</section>
-<section class="about"><div class="w"><h2>From finance to data</h2><div><p>I came to data science as a finance professional, and I still work with prices, costs and budgets every day. That is why these projects end in a decision rather than an accuracy score.</p><p>I work with Python, R, SQL, scikit-learn and PySpark.</p><p><a href="https://www.linkedin.com/in/rogerson-yuri-m-a722b867/">Message me on LinkedIn</a></p></div></div></section>
+<p id="say" aria-live="polite"></p></div>
+</div></section>
+<section class="w" id="projects"><h2>Projects</h2><div class="g">
+<article class="c1 big"><h3>Gym churn</h3><p class="q">When is it worth paying to keep a customer?</p><svg viewBox="0 0 600 240" role="img" aria-label="Total cost of errors is lowest when acting at 20% risk"><polyline fill="none" stroke="#f6c945" stroke-width="5" points="30,171 98,177 166,169 234,161 302,161 370,155 438,132 506,97 574,30"/><circle cx="30" cy="171" r="6" fill="#f6c945"/><circle cx="98" cy="177" r="13" fill="#f6c945"/><circle cx="166" cy="169" r="6" fill="#f6c945"/><circle cx="234" cy="161" r="6" fill="#f6c945"/><circle cx="302" cy="161" r="6" fill="#f6c945"/><circle cx="370" cy="155" r="6" fill="#f6c945"/><circle cx="438" cy="132" r="6" fill="#f6c945"/><circle cx="506" cy="97" r="6" fill="#f6c945"/><circle cx="574" cy="30" r="6" fill="#f6c945"/><text x="98" y="226" font-size="22" fill="#fff" font-weight="700" text-anchor="middle">20% risk, cost 112</text></svg><div class="a"><p>With a lost member costing three offers, acting at 20% risk costs 112, against 128 at the usual 50%. The simulator above uses these results.</p><p class="n">Logistic regression, AUC 0.97 on 800 test members. Public data about a fictional gym.</p><p class="l"><a href="https://github.com/yuhmoreira/Gym-Churn-Prediction-Cost-Sensitivity-Analysis">Open the gym churn project</a></p></div></article>
+<article class="c2"><h3>Invoice classification</h3><p class="q">Which account does this invoice item belong to?</p><svg viewBox="0 0 600 150" role="img" aria-label="51 test items, one of them wrong"><circle cx="16.0" cy="20" r="12.5" fill="#0e4a33"/><circle cx="51.5" cy="20" r="12.5" fill="#0e4a33"/><circle cx="87.0" cy="20" r="12.5" fill="#0e4a33"/><circle cx="122.5" cy="20" r="12.5" fill="#0e4a33"/><circle cx="158.0" cy="20" r="12.5" fill="#0e4a33"/><circle cx="193.5" cy="20" r="12.5" fill="#0e4a33"/><circle cx="229.0" cy="20" r="12.5" fill="#0e4a33"/><circle cx="264.5" cy="20" r="12.5" fill="#0e4a33"/><circle cx="300.0" cy="20" r="12.5" fill="#0e4a33"/><circle cx="335.5" cy="20" r="12.5" fill="#0e4a33"/><circle cx="371.0" cy="20" r="12.5" fill="#0e4a33"/><circle cx="406.5" cy="20" r="12.5" fill="#0e4a33"/><circle cx="442.0" cy="20" r="12.5" fill="#0e4a33"/><circle cx="477.5" cy="20" r="12.5" fill="#0e4a33"/><circle cx="513.0" cy="20" r="12.5" fill="#0e4a33"/><circle cx="548.5" cy="20" r="12.5" fill="#0e4a33"/><circle cx="584.0" cy="20" r="12.5" fill="#0e4a33"/><circle cx="16.0" cy="72" r="12.5" fill="#0e4a33"/><circle cx="51.5" cy="72" r="12.5" fill="#0e4a33"/><circle cx="87.0" cy="72" r="12.5" fill="#0e4a33"/><circle cx="122.5" cy="72" r="12.5" fill="#0e4a33"/><circle cx="158.0" cy="72" r="12.5" fill="#0e4a33"/><circle cx="193.5" cy="72" r="12.5" fill="#0e4a33"/><circle cx="229.0" cy="72" r="12.5" fill="#0e4a33"/><circle cx="264.5" cy="72" r="12.5" fill="#0e4a33"/><circle cx="300.0" cy="72" r="12.5" fill="#0e4a33"/><circle cx="335.5" cy="72" r="12.5" fill="#0e4a33"/><circle cx="371.0" cy="72" r="12.5" fill="#0e4a33"/><circle cx="406.5" cy="72" r="12.5" fill="#0e4a33"/><circle cx="442.0" cy="72" r="12.5" fill="#0e4a33"/><circle cx="477.5" cy="72" r="12.5" fill="#0e4a33"/><circle cx="513.0" cy="72" r="12.5" fill="#0e4a33"/><circle cx="548.5" cy="72" r="12.5" fill="#0e4a33"/><circle cx="584.0" cy="72" r="12.5" fill="#0e4a33"/><circle cx="16.0" cy="124" r="12.5" fill="#0e4a33"/><circle cx="51.5" cy="124" r="12.5" fill="#0e4a33"/><circle cx="87.0" cy="124" r="12.5" fill="#0e4a33"/><circle cx="122.5" cy="124" r="12.5" fill="#0e4a33"/><circle cx="158.0" cy="124" r="12.5" fill="#0e4a33"/><circle cx="193.5" cy="124" r="12.5" fill="#0e4a33"/><circle cx="229.0" cy="124" r="12.5" fill="#b3261e"/><circle cx="264.5" cy="124" r="12.5" fill="#0e4a33"/><circle cx="300.0" cy="124" r="12.5" fill="#0e4a33"/><circle cx="335.5" cy="124" r="12.5" fill="#0e4a33"/><circle cx="371.0" cy="124" r="12.5" fill="#0e4a33"/><circle cx="406.5" cy="124" r="12.5" fill="#0e4a33"/><circle cx="442.0" cy="124" r="12.5" fill="#0e4a33"/><circle cx="477.5" cy="124" r="12.5" fill="#0e4a33"/><circle cx="513.0" cy="124" r="12.5" fill="#0e4a33"/><circle cx="548.5" cy="124" r="12.5" fill="#0e4a33"/><circle cx="584.0" cy="124" r="12.5" fill="#0e4a33"/></svg><div class="a"><p>50 of 51 test items got the right accounting account, based on description, supplier, value and tax credit.</p><p class="n">Logistic regression with SHAP. Simulated invoices; macro F1 is 0.83 in cross-validation, a more cautious figure.</p><p class="l"><a href="https://github.com/yuhmoreira/Invoices-Account-Classification">Open the invoice project</a></p></div></article>
+<article class="c3"><h3>Housing prices</h3><p class="q">What goes with an expensive house?</p><svg viewBox="0 0 600 200" role="img" aria-label="Strength of link with price: air conditioning 0.45, area 0.34, preferred area 0.33, main road 0.32"><text x="0" y="24" font-size="22" fill="#0a2419">Air conditioning</text><rect x="200" y="0" width="320" height="34" rx="4" fill="#0e4a33"/><text x="530" y="24" font-size="22" font-weight="700" fill="#0a2419">0.45</text><text x="0" y="74" font-size="22" fill="#0a2419">Area</text><rect x="200" y="50" width="242" height="34" rx="4" fill="#5f8f78"/><text x="452" y="74" font-size="22" font-weight="700" fill="#0a2419">0.34</text><text x="0" y="124" font-size="22" fill="#0a2419">Preferred area</text><rect x="200" y="100" width="235" height="34" rx="4" fill="#5f8f78"/><text x="445" y="124" font-size="22" font-weight="700" fill="#0a2419">0.33</text><text x="0" y="174" font-size="22" fill="#0a2419">Main road</text><rect x="200" y="150" width="228" height="34" rx="4" fill="#5f8f78"/><text x="438" y="174" font-size="22" font-weight="700" fill="#0a2419">0.32</text></svg><div class="a"><p>Across 545 houses, air conditioning is linked to price more strongly than area is. The priciest houses are large, but not the largest.</p><p class="n">The chart shows Cramér's V. Also uses multiple correspondence analysis.</p><p class="l"><a href="https://github.com/yuhmoreira/housing-correspondence-analysis">Open the housing project</a></p></div></article>
+<article class="c4 big"><h3>Daily sales forecast</h3><p class="q">How much of each product will sell each day?</p><svg viewBox="0 0 600 150" role="img" aria-label="Average error in units: moving average 18.2, linear regression 18.2, boosted trees 27.7"><text x="0" y="24" font-size="22" fill="#0a2419">Moving average</text><rect x="200" y="0" width="210" height="34" rx="4" fill="#0e4a33"/><text x="420" y="24" font-size="22" font-weight="700" fill="#0a2419">18.2</text><text x="0" y="74" font-size="22" fill="#0a2419">Linear regression</text><rect x="200" y="50" width="210" height="34" rx="4" fill="#5f8f78"/><text x="420" y="74" font-size="22" font-weight="700" fill="#0a2419">18.2</text><text x="0" y="124" font-size="22" fill="#0a2419">Boosted trees</text><rect x="200" y="100" width="320" height="34" rx="4" fill="#5f8f78"/><text x="530" y="124" font-size="22" font-weight="700" fill="#0a2419">27.7</text></svg><div class="a"><p>My first version looked excellent because some features contained the answer. Without them, the best model only matches a moving average.</p><p class="n">PySpark, 541,909 invoice lines. The chart shows average error in units. Correction in progress.</p><p class="l"><a href="https://github.com/yuhmoreira/sales-forecast-pyspark">Open the forecast project</a></p></div></article>
+</div></section>
+<section class="about"><div class="w"><h2>From finance to data</h2><div><p>I came to data science as a finance professional, and I still work with prices, costs and budgets every day. I care about what a model lets someone decide, not only about its score.</p><p>I work with Python, R, SQL, scikit-learn and PySpark.</p><p class="go"><a href="https://www.linkedin.com/in/rogerson-yuri-m-a722b867/">Message me on LinkedIn</a></p></div></div></section>
 </main>
 <script>
 // Test-set errors from notebooks/gym_churn.ipynb, thresholds 0.1 to 0.9
@@ -86,12 +99,12 @@ const FP=[91,58,42,32,20,16,11,6,3],FN=[9,18,26,32,36,39,48,61,83],$=i=>document
 function draw(){
   const t=+$('t').value-1,k=+$('k').value,C=FP.map((f,i)=>f+k*FN[i]),best=Math.min(...C),b=C.indexOf(best),top=Math.max(...C)*1.12;
   const X=i=>30+i*62.5,Y=v=>225-v/top*200;
-  let s='<line x1="0" x2="560" y1="225" y2="225" stroke="#b9c8bd"/>'
-   +`<polyline fill="none" stroke="#1f6b45" stroke-width="2.5" points="${C.map((v,i)=>X(i)+','+Y(v))}"/>`;
-  C.forEach((v,i)=>{s+=`<text x="${X(i)}" y="248" text-anchor="middle">${(i+1)*10}%</text>`;
-   if(i!=t)s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="#1f6b45" stroke="#fff" stroke-width="2"/>`});
-  const col=t==b?'#1f6b45':'#b3261e';
-  s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Y(C[t])}" y2="225" stroke="${col}" stroke-dasharray="3 4"/><circle cx="${X(t)}" cy="${Y(C[t])}" r="9" fill="${col}" stroke="#fff" stroke-width="3"/><text x="${X(t)}" y="${Y(C[t])-18}" text-anchor="middle" style="font-weight:700;font-size:17px;fill:#16261c">${C[t]}</text>`;
+  let s='<line x1="0" x2="560" y1="225" y2="225" stroke="#5f8f78"/>'
+   +`<polyline fill="none" stroke="#0e4a33" stroke-width="2.5" points="${C.map((v,i)=>X(i)+','+Y(v))}"/>`;
+  C.forEach((v,i)=>{s+=`<text x="${X(i)}" y="248" text-anchor="middle" font-size="14">${(i+1)*10}%</text>`;
+   if(i!=t)s+=`<circle cx="${X(i)}" cy="${Y(v)}" r="4.5" fill="#0e4a33" stroke="#f7fcf9" stroke-width="2"/>`});
+  const col=t==b?'#0e4a33':'#b3261e';
+  s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${Y(C[t])}" y2="225" stroke="${col}" stroke-dasharray="3 4"/><circle cx="${X(t)}" cy="${Y(C[t])}" r="9" fill="${col}" stroke="#f7fcf9" stroke-width="3"/><text x="${X(t)}" y="${Y(C[t])-18}" text-anchor="middle" style="font-weight:700;font-size:17px;fill:#16261c">${C[t]}</text>`;
   $('c').innerHTML=s;$('tv').textContent=(t+1)*10+'%';$('kv').textContent=k==1?'as much as 1':'as much as '+k;
   $("ks").textContent=k==1?"":"s";$('fn').textContent=FN[t];$('fp').textContent=FP[t];$('tot').textContent=C[t];
   $('say').textContent=C[t]==best?'This is the cheapest risk level for that cost.':`Acting at ${(b+1)*10}% would cost ${best}, or ${C[t]-best} less.`;
