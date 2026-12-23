@@ -54,7 +54,7 @@ table.r{width:100%;border-collapse:collapse;margin-top:1rem}
 .r td{padding:.45rem 0;border-bottom:1px solid var(--line)}
 .r td:last-child{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
 .r tr:last-child td{border-bottom:3px double var(--soft);font-weight:700;font-size:1.2rem}
-#say{margin-top:.9rem;font-weight:600;min-height:1.6em}
+#say{margin-top:.9rem;font-weight:600;min-height:1.6em}.note{margin-top:.6rem;color:var(--soft);font-size:.95rem}
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem clamp(2rem,5vw,4.5rem);padding-block:clamp(3rem,6vw,5rem)}
 .about p+p{margin-top:.9rem}
 @media(max-width:52rem){.hero,article,.sim .w,.about{grid-template-columns:minmax(0,1fr)}article figure{order:2}}
@@ -86,7 +86,7 @@ table.r{width:100%;border-collapse:collapse;margin-top:1rem}
 <input id="s" type="range" min="1" max="10" value="5"></div>
 <div class="ans"><svg id="c" viewBox="0 0 560 270" role="img" aria-label="Total cost at each risk level, compared with doing nothing"></svg>
 <table class="r"><tbody><tr><td>Offers sent</td><td id="of"></td></tr><tr><td>Members lost anyway</td><td id="lo"></td></tr><tr><td>Total cost, in offers</td><td id="tot"></td></tr></tbody></table>
-<p id="say" aria-live="polite"></p></div>
+<p id="say" aria-live="polite"></p><p class="note">The project uses 70%, chosen on the training data before seeing these members. On this test group, 60% is slightly cheaper (560 vs 562).</p></div>
 </div></section>
 <section class="w about"><h2>From finance to data</h2><div><p>I came to data science as a finance professional, and I still work with prices, costs and budgets every day. I care about what a model lets someone decide, not only about its score.</p><p class="go"><a href="https://www.linkedin.com/in/rogerson-moreira/">Message me on LinkedIn</a></p></div></section>
 </main>
